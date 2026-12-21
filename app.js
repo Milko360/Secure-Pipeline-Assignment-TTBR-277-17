@@ -1,11 +1,9 @@
-const { exec } = require("child_process");
-
-function runCommand(userInput) {
-  exec("ls " + userInput);
+function add(a, b) {
+  return Number(a) + Number(b);
 }
 
-function calculate(expression) {
-  return eval(expression);
+function greet(name) {
+  return "Hello " + String(name);
 }
 
-module.exports = { runCommand, calculate };
+module.exports = { add, greet };
