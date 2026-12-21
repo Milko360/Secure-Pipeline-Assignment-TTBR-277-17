@@ -1,0 +1,10 @@
+policy:
+  fail_on:            # HARD GATE: blocks the merge
+    - severity: CRITICAL
+  warn_on:            # SOFT GATE: report only, never blocks
+    - severity: MEDIUM
+    - severity: LOW
+  ignore:             # Exceptions must expire
+    - cve_id: CVE-2020-8203
+      reason: "Accepted risk while lodash is being upgraded"
+      expires: 2027-01-21

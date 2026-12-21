@@ -51,3 +51,37 @@ jobs:
           directory: terraform/
           check: CKV_AWS_24
           soft_fail: false
+
+  hard-gate:
+    name: Hard Gate (CRITICAL)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'CRITICAL'
+          exit-code: '1'
+          ignore-unfixed: true
+          trivyignores: '.trivyignore.yaml'
+
+  soft-gate:
+    name: Soft Gate (MEDIUM,LOW)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'MEDIUM,LOW'
+          exit-code: '0'
+          ignore-unfixed: true
+          format: 'json'
+          output: 'trivy-soft-report.json'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: trivy-soft-report
+          path: trivy-soft-report.json
