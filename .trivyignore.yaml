@@ -1,0 +1,4 @@
+vulnerabilities:
+  - id: CVE-2020-8203
+    statement: "Accepted risk, expires in 30 days"
+    expired_at: 2027-01-21
